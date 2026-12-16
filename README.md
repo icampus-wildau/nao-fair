@@ -58,7 +58,7 @@ To edit the server in a dev container, open `nao-fair-server` and choose **Dev C
 
 ## Without a robot
 
-Prompts, knowledge, pronunciation, vocabulary, sensor mappings, dialogs, and scenarios can be edited and saved while no robot is connected. Loading a scenario fills the draft; **Übernehmen** applies configuration. Hardware actions stay unavailable.
+Prompts, knowledge, pronunciation, vocabulary, sensor mappings, dialogs, and scenarios can be edited and saved while no robot is connected. Loading a scenario fills the draft; **Lokal speichern** applies configuration on the server. With a robot connected, **Speichern und übertragen** also sends it to the robot. Hardware actions stay unavailable.
 
 **System → Tests** runs the conversation with the browser microphone. With no robot connected, **Gespräch ohne NAO testen** on the dashboard opens that screen. The microphone starts only from **Mikrofontest starten**. Requirements are in the server README, [Test the conversation without a NAO](https://github.com/icampus-wildau/nao-fair-server#test-the-conversation-without-a-nao).
 
