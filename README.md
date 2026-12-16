@@ -3,7 +3,7 @@
 *Install and start the operator app for one NAO at a university fair.*
 
 ![Python](https://img.shields.io/badge/python-3.12-blue?style=flat-square)
-![Node](https://img.shields.io/badge/node-20.19%20%7C%2022.12%2B-blue?style=flat-square)
+![Node](https://img.shields.io/badge/node-22.12%2B-blue?style=flat-square)
 ![License: Apache 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue)
 
 This repository pins [nao-fair-server](https://github.com/icampus-wildau/nao-fair-server) and [nao-fair-frontend](https://github.com/icampus-wildau/nao-fair-frontend) and supplies the install and start commands.
@@ -12,10 +12,10 @@ Use it to run the booth app, or to edit prompts, knowledge, and sensor mappings 
 
 ## Requirements
 
-Linux x86-64. The robot extra needs Python 3.12, and the locked `qi` wheel has no Windows or Linux ARM build.
+Linux x86-64. The server supports Python 3.12 only, and the locked `qi` wheel of the robot extra has no Windows or Linux ARM build.
 
-- Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.12
-- Node.js 20.19+ or 22.12+, with [pnpm](https://pnpm.io/installation)
+- Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.12; uv installs the server's Zuruf dependency from Git
+- Node.js 22.12+, with [pnpm](https://pnpm.io/installation)
 - Docker Engine with the Compose plugin, only for the production container
 
 A robot and cloud keys are not required to edit configuration. For a real conversation, set the Gladia and OpenAI keys, reach the NAO on TCP 9559 or 9561 and 8765, and install the [robot microphone bridge](https://github.com/icampus-wildau/nao-websocket-bridge#install-from-a-laptop).
@@ -26,7 +26,7 @@ A robot and cloud keys are not required to edit configuration. For a real conver
 git clone --recurse-submodules https://github.com/icampus-wildau/nao-fair.git
 cd nao-fair
 git submodule update --init   # only if the clone omitted submodules
-./install.sh                  # server extras, NLTK data, frontend deps; does not build or start
+./install.sh                  # server with robot extra, frontend deps; does not build or start
 ./start-nao-fair.sh           # builds the UI, serves http://127.0.0.1:8000
 ```
 
@@ -46,7 +46,7 @@ OpenAI and Gladia keys are set in the app under **System → Schlüssel**, or wi
 ./start-nao-fair-docker.sh   # linux/amd64, host network, foreground; Ctrl+C stops it
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The image contains the built frontend and the server with the robot and browser extras. `nao-fair-server/data` is bind-mounted, so the container and `./start-nao-fair.sh` share the database and operator secrets. The container runs as the current user.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The image contains the built frontend and the server with the robot extra. `nao-fair-server/data` is bind-mounted, so the container and `./start-nao-fair.sh` share the database and operator secrets. The container runs as the current user.
 
 On Docker Desktop, use Linux containers and enable **Settings → Resources → Network → Enable host networking**.
 

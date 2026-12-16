@@ -33,7 +33,6 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-export NLTK_DATA="$root/nao-fair-server/.venv/nltk_data"
 cd "$root/nao-fair-server"
 "$python" -m nao_fair &
 backend_pid=$!

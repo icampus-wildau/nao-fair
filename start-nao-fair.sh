@@ -15,6 +15,5 @@ if [[ ! -d node_modules ]]; then
 fi
 pnpm run build
 
-export NLTK_DATA="$root/nao-fair-server/.venv/nltk_data"
 cd "$root/nao-fair-server"
 exec "$python" -m nao_fair
