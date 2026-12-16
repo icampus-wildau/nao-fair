@@ -1,5 +1,7 @@
 .git
 **/.git
+**/.github
+**/.devcontainer
 **/node_modules
 **/.venv
 **/venv
@@ -9,8 +11,17 @@
 **/.mypy_cache
 **/.ruff_cache
 **/dist
+**/.vite
+**/.nuxt-ui
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results
+**/blob-report
 **/*.sqlite
 **/*.sqlite3
+**/*.db
 **/.env
 **/.env.*
 **/operator-secrets.json
+**/secrets.json
+**/known_hosts
