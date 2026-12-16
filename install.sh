@@ -28,10 +28,10 @@ if [[ "$python_ok" -ne 1 ]]; then
 fi
 
 if ! command -v node >/dev/null 2>&1 || ! command -v pnpm >/dev/null 2>&1; then
-  echo 'Node.js and pnpm are missing. Install Node.js 20.19+ or 22.12+ from https://nodejs.org/ and pnpm from https://pnpm.io/installation' >&2
+  echo 'Node.js and pnpm are missing. Install Node.js 22.12+ from https://nodejs.org/ and pnpm from https://pnpm.io/installation' >&2
   missing=1
-elif ! node -e 'const [maj, min] = process.versions.node.split(".").map(Number); const ok = (maj === 20 && min >= 19) || maj > 22 || (maj === 22 && min >= 12); process.exit(ok ? 0 : 1)'; then
-  echo "Node.js $(node --version) is not supported. Install Node.js 20.19+ or 22.12+ from https://nodejs.org/" >&2
+elif ! node -e 'const [maj, min] = process.versions.node.split(".").map(Number); const ok = maj > 22 || (maj === 22 && min >= 12); process.exit(ok ? 0 : 1)'; then
+  echo "Node.js $(node --version) is not supported. Install Node.js 22.12+ from https://nodejs.org/" >&2
   missing=1
 fi
 
@@ -40,9 +40,7 @@ if [[ "$missing" -ne 0 ]]; then
 fi
 
 cd "$root/nao-fair-server"
-uv sync --locked --extra dev --extra browser --extra robot
-mkdir -p -m 700 .venv/nltk_data
-uv run python -m nltk.downloader -d .venv/nltk_data punkt_tab
+uv sync --locked --extra dev --extra robot
 
 cd "$root/nao-fair-frontend"
 pnpm install --frozen-lockfile
