@@ -5,14 +5,25 @@ services:
       dockerfile: Dockerfile
       platforms:
         - linux/amd64
-    image: nao-fair:local
-    container_name: nao-fair
+      secrets:
+        - github_token
+    image: ${NAO_FAIR_IMAGE:-nao-fair:local}
+    # Host network: the server listens on 127.0.0.1 only and reaches the NAO (TCP
+    # 9559/9561), the microphone bridge (8765) and the browser's WebRTC media (UDP,
+    # a new port per call) without published ports.
     network_mode: host
     user: "${HOST_UID:?set HOST_UID}:${HOST_GID:?set HOST_GID}"
     init: true
     volumes:
-      - ./nao-fair-server/data:/opt/nao-fair/nao-fair-server/data
+      - ./nao-fair-server/data:/data
     environment:
+      NAO_FAIR_PORT: ${NAO_FAIR_PORT:-8000}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GLADIA_API_KEY: ${GLADIA_API_KEY:-}
       NAO_BRIDGE_TOKEN: ${NAO_BRIDGE_TOKEN:-}
+
+secrets:
+  # Read access to github.com/vschroeter/Zuruf while it is private; used by the
+  # build only, never stored in the image.
+  github_token:
+    environment: GITHUB_TOKEN

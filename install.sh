@@ -14,16 +14,9 @@ if ! command -v uv >/dev/null 2>&1; then
   missing=1
 fi
 
-python_ok=0
-if command -v python3.12 >/dev/null 2>&1; then
-  python_ok=1
-elif command -v python3 >/dev/null 2>&1 && [[ "$(python3 -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')" == "3.12" ]]; then
-  python_ok=1
-elif command -v python >/dev/null 2>&1 && [[ "$(python -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')" == "3.12" ]]; then
-  python_ok=1
-fi
-if [[ "$python_ok" -ne 1 ]]; then
-  echo 'Python 3.12 is missing from PATH. Install it from https://www.python.org/downloads/release/python-3120/' >&2
+# uv uses a Python 3.12 from PATH or installs its own; Git fetches Zuruf.
+if ! command -v git >/dev/null 2>&1; then
+  echo 'Git is missing. Install it from https://git-scm.com/downloads' >&2
   missing=1
 fi
 
@@ -40,7 +33,10 @@ if [[ "$missing" -ne 0 ]]; then
 fi
 
 cd "$root/nao-fair-server"
-uv sync --locked --extra dev --extra robot
+if ! uv sync --locked --python 3.12 --extra dev --extra robot; then
+  echo 'uv sync failed. If Git could not fetch https://github.com/vschroeter/Zuruf: the repository is private; sign in with an account that can read it (gh auth login, then gh auth setup-git).' >&2
+  exit 1
+fi
 
 cd "$root/nao-fair-frontend"
 pnpm install --frozen-lockfile
